@@ -1,0 +1,96 @@
+# Cursor AI Agent Rules for Kids Food Scanner Project
+
+## Supabase Integration Rules
+
+### Database Operations
+- Use `supabase db diff` to check for schema changes before applying
+- Always run `supabase db push` to sync local schema with remote
+- Use `supabase migration new <name>` for creating new migrations
+- Prefer `supabase db pull` to sync remote changes locally
+
+### Edge Functions Management  
+- Deploy functions individually: `supabase functions deploy <function-name>`
+- Available functions: fetch-and-score, expert-summary, find-alternatives, search-products, entitlements-sync
+- Always set required secrets before deploying functions
+- Use `supabase functions logs <function-name>` for debugging
+
+### Project Management
+- Use `supabase link --project-ref <ref>` to connect to remote project
+- Check connection with `supabase status`
+- Use `supabase projects list` to see available projects
+
+### Security & Secrets
+- Never commit actual API keys or secrets to version control
+- Use `supabase secrets set KEY=value` for Edge Function secrets
+- Required secrets: OPENAI_API_KEY, REVENUECAT_API_KEY
+
+### Code Generation Rules
+- Always use KidsButton/KidsIconButton wrapper components instead of original Button/IconButton
+- Follow existing theme properties - don't create new ones
+- Maintain consistency with existing component patterns
+- Use TypeScript strict mode - fix all type errors
+
+### Database Schema Rules
+- Follow existing table naming conventions (snake_case)
+- Always include RLS (Row Level Security) policies
+- Use proper foreign key relationships
+- Include appropriate indexes for performance
+
+### Kids Food Scanner Specific Rules
+- Focus on food safety and nutrition for children
+- Maintain age-appropriate UI/UX patterns
+- Ensure all product data includes safety scoring
+- Implement proper premium feature gating
+
+## MCP Integration Commands
+
+### Database Commands
+```bash
+# Check database status
+supabase status
+
+# Create new migration
+supabase migration new "description_of_change"
+
+# Apply migrations
+supabase db push
+
+# Pull remote changes
+supabase db pull
+```
+
+### Function Commands  
+```bash
+# Deploy specific function
+supabase functions deploy fetch-and-score
+
+# Deploy all functions
+supabase functions deploy fetch-and-score expert-summary find-alternatives search-products entitlements-sync
+
+# Set function secrets
+supabase secrets set OPENAI_API_KEY=your_key
+```
+
+### Project Commands
+```bash
+# Link to project
+supabase link --project-ref your_project_ref
+
+# List projects
+supabase projects list
+```
+
+## File Structure Rules
+- Keep all Supabase files in `/supabase/` directory
+- Edge Functions in `/supabase/functions/`
+- Migrations in `/supabase/migrations/`
+- Types in `/src/types/`
+- Components follow existing structure in `/src/components/`
+
+## Development Workflow
+1. Always check `supabase status` before making changes
+2. Create migrations for schema changes
+3. Test functions locally when possible
+4. Deploy functions after testing
+5. Update TypeScript types after schema changes
+6. Test app functionality after deployments

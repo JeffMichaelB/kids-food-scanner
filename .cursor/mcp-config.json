@@ -1,0 +1,91 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "supabase",
+      "args": ["--help"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}",
+        "SUPABASE_PROJECT_REF": "${SUPABASE_PROJECT_REF}"
+      },
+      "capabilities": [
+        "database_operations",
+        "migration_management", 
+        "function_deployment",
+        "schema_inspection"
+      ],
+      "allowedCommands": [
+        "supabase status",
+        "supabase db diff",
+        "supabase db push", 
+        "supabase db pull",
+        "supabase migration new",
+        "supabase migration up",
+        "supabase migration list",
+        "supabase functions deploy",
+        "supabase functions list",
+        "supabase secrets set",
+        "supabase secrets list",
+        "supabase projects list",
+        "supabase link",
+        "supabase unlink"
+      ]
+    }
+  },
+  "tools": {
+    "supabase_db_operations": {
+      "description": "Execute Supabase database operations",
+      "parameters": {
+        "command": {
+          "type": "string",
+          "description": "Supabase CLI command to execute",
+          "enum": [
+            "status",
+            "db diff",
+            "db push", 
+            "db pull",
+            "migration new",
+            "migration up",
+            "migration list"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "description": "Additional arguments for the command",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supabase_functions": {
+      "description": "Manage Supabase Edge Functions",
+      "parameters": {
+        "action": {
+          "type": "string",
+          "enum": ["deploy", "list", "logs"]
+        },
+        "function_name": {
+          "type": "string",
+          "description": "Name of the Edge Function"
+        }
+      }
+    },
+    "supabase_secrets": {
+      "description": "Manage Supabase secrets for Edge Functions",
+      "parameters": {
+        "action": {
+          "type": "string", 
+          "enum": ["set", "list", "unset"]
+        },
+        "key": {
+          "type": "string",
+          "description": "Secret key name"
+        },
+        "value": {
+          "type": "string",
+          "description": "Secret value (for set action)"
+        }
+      }
+    }
+  }
+}
